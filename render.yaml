@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: smart-quran-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # paste your Supabase URL in Render dashboard
+      - key: SECRET_KEY
+        sync: false          # ⚠️  generate once: python -c "import secrets; print(secrets.token_hex(32))"
+                             #     NEVER use generateValue — it rotates on each deploy and invalidates all JWTs
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false          # optional
+      - key: ALLOWED_ORIGINS
+        sync: false          # set to your Vercel URL e.g. https://smart-quran.vercel.app
+      - key: ENVIRONMENT
+        value: production
+    autoDeploy: true
